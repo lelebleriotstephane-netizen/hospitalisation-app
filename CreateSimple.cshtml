@@ -1,0 +1,63 @@
+﻿@{
+    ViewData["Title"] = "Nouvelle admission (simplifiée)";
+}
+
+<div class="container mt-4">
+    <h2>Nouvelle admission (version simplifiée)</h2>
+    <p class="text-muted">Pour démonstration et test</p>
+
+    <div class="card">
+        <div class="card-body">
+            <form method="post" action="/Admission/CreateSimple">
+                <div class="form-group">
+                    <label for="patientNom">Nom du patient *</label>
+                    <input type="text" id="patientNom" name="patientNom" class="form-control"
+                           value="Jean Dupont" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="motif">Motif d'admission *</label>
+                    <input type="text" id="motif" name="motif" class="form-control"
+                           value="Fièvre persistante" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="service">Service *</label>
+                    <select id="service" name="service" class="form-control" required>
+                        <option value="Urgences">Urgences</option>
+                        <option value="Chirurgie">Chirurgie</option>
+                        <option value="Pédiatrie">Pédiatrie</option>
+                        <option value="Cardiologie">Cardiologie</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Informations supplémentaires</label>
+                    <textarea class="form-control" rows="2" placeholder="Observations..."></textarea>
+                </div>
+
+                <div class="form-group mt-4">
+                    <button type="submit" class="btn btn-success btn-lg">
+                        <i class="fas fa-save"></i> Créer l'admission
+                    </button>
+                    <a href="/Admission" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Retour
+                    </a>
+                    <a href="/Admission/Create" class="btn btn-info">
+                        <i class="fas fa-file-medical"></i> Formulaire complet
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card mt-3">
+        <div class="card-header">
+            <h5>Instructions</h5>
+        </div>
+        <div class="card-body">
+            <p>Ce formulaire simplifié permet de tester la création d'admissions sans avoir besoin de données préexistantes.</p>
+            <p>Pour le formulaire complet avec sélection de patient/service réel, utilisez <a href="/Admission/Create">l'option "Formulaire complet"</a>.</p>
+        </div>
+    </div>
+</div>

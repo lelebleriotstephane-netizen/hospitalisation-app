@@ -1,0 +1,58 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@{
+    ViewData["Title"] = "Test d'insertion simple";
+}
+
+<div class="container mt-4">
+    <h2>Test d'insertion simple</h2>
+
+    <div class="card">
+        <div class="card-body">
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger">
+                    <h4>@ViewBag.Error</h4>
+                    @if (ViewBag.InnerError != null)
+                    {
+                        <p>@ViewBag.InnerError</p>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-success">
+                    <h4>✅ Test réussi!</h4>
+                </div>
+
+                <ul class="list-group">
+                    <li class="list-group-item">@ViewBag.ConnectionStatus</li>
+                    <li class="list-group-item">Version MySQL: @ViewBag.ServerVersion</li>
+                    <li class="list-group-item">@ViewBag.TableExists</li>
+                    <li class="list-group-item">@ViewBag.TestInsert</li>
+                    <li class="list-group-item">@ViewBag.LastId</li>
+                    <li class="list-group-item">@ViewBag.PatientCount</li>
+                </ul>
+
+                <h5 class="mt-3">Colonnes de la table patient:</h5>
+                <ul class="list-group">
+                    @if (ViewBag.Columns != null)
+                    {
+                        foreach (var column in ViewBag.Columns)
+                        {
+                            <li class="list-group-item">@column</li>
+                        }
+                    }
+                </ul>
+
+                <div class="mt-3">
+                    <a href="/Patient" class="btn btn-primary">Voir la liste des patients</a>
+                    <a href="/Patient/Create" class="btn btn-success">Essayer d'ajouter un patient</a>
+                </div>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,70 @@
+﻿@model PatientHospitalTracking.Models.Sortie
+@{
+    ViewData["Title"] = "Enregistrer une sortie";
+    var admission = ViewBag.Admission as PatientHospitalTracking.Models.Admission;
+}
+
+<div class="container mt-4">
+    <h2>Enregistrer une sortie</h2>
+
+    <div class="card">
+        <div class="card-header bg-info text-white">
+            <h5>Patient: @admission?.Patient?.NomComplet</h5>
+            <p class="mb-0">Admission depuis: @admission?.DateAdmission?.ToString("dd/MM/yyyy HH:mm")</p>
+        </div>
+        <div class="card-body">
+            <form asp-action="RegisterSortie">
+                <input type="hidden" asp-for="IdAdmission" value="@admission?.IdAdmission" />
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="TypeSortie" class="control-label">Type de sortie *</label>
+                            <select asp-for="TypeSortie" class="form-control" required>
+                                <option value="">-- Sélectionner --</option>
+                                <option value="normale">Sortie normale</option>
+                                <option value="transfert_externe">Transfert externe</option>
+                                <option value="deces">Décès</option>
+                            </select>
+                            <span asp-validation-for="TypeSortie" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="control-label">Date de sortie</label>
+                            <input type="datetime-local" name="dateSortie" class="form-control"
+                                   value="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")" required />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Details" class="control-label">Détails / Observations</label>
+                    <textarea asp-for="Details" class="form-control" rows="4"
+                              placeholder="Détails de la sortie, diagnostic final, recommandations..."></textarea>
+                    <span asp-validation-for="Details" class="text-danger"></span>
+                </div>
+
+                <div class="alert alert-warning mt-3">
+                    <h5><i class="fas fa-exclamation-triangle"></i> Attention !</h5>
+                    <p>Cette action mettra fin à l'hospitalisation et libérera le lit associé.</p>
+                </div>
+
+                <div class="form-group mt-4">
+                    <button type="submit" class="btn btn-warning">
+                        <i class="fas fa-sign-out-alt"></i> Enregistrer la sortie
+                    </button>
+                    <a href="@Url.Action("Details", new { id = admission?.IdAdmission })" class="btn btn-secondary">
+                        <i class="fas fa-times"></i> Annuler
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

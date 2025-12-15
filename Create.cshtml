@@ -1,0 +1,124 @@
+﻿@model PatientHospitalTracking.Models.Patient
+
+@{
+    ViewData["Title"] = "Créer un patient";
+}
+
+<div class="container mt-4">
+    <h2>@ViewData["Title"]</h2>
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label asp-for="Nom" class="control-label"></label>
+                    <input asp-for="Nom" class="form-control" required />
+                    <span asp-validation-for="Nom" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label asp-for="Prenom" class="control-label"></label>
+                    <input asp-for="Prenom" class="form-control" required />
+                    <span asp-validation-for="Prenom" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label asp-for="DateNaissance" class="control-label"></label>
+                    <input asp-for="DateNaissance" type="date" class="form-control" required />
+                    <span asp-validation-for="DateNaissance" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label asp-for="Sexe" class="control-label"></label>
+                    <select asp-for="Sexe" class="form-control" required>
+                        <option value="">Sélectionnez</option>
+                        <option value="M">Masculin</option>
+                        <option value="F">Féminin</option>
+                    </select>
+                    <span asp-validation-for="Sexe" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label asp-for="Telephone" class="control-label"></label>
+                    <input asp-for="Telephone" class="form-control" />
+                    <span asp-validation-for="Telephone" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label asp-for="Adresse" class="control-label"></label>
+                    <input asp-for="Adresse" class="form-control" />
+                    <span asp-validation-for="Adresse" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group mt-3">
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-save"></i> Enregistrer
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+
+            <!-- Boutons de test -->
+            <a href="/Patient/TestSql" class="btn btn-info" target="_blank">
+                <i class="fas fa-database"></i> Test SQL
+            </a>
+            <a href="/Patient/DebugInfo" class="btn btn-warning" target="_blank">
+                <i class="fas fa-bug"></i> Infos Debug
+            </a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Log quand le formulaire est soumis
+            $('form').on('submit', function() {
+                console.log('Formulaire soumis...');
+                console.log('Nom:', $('#Nom').val());
+                console.log('Prénom:', $('#Prenom').val());
+            });
+
+            // Pré-remplir avec des valeurs de test en développement
+            @if (Context.Request.Host.Host == "localhost")
+            {
+                    <text>
+                    $('#Nom').val('Dupont');
+                    $('#Prenom').val('Jean');
+                    $('#Telephone').val('0123456789');
+                    $('#Adresse').val('123 Rue de Paris');
+                    </text>
+            }
+        });
+    </script>
+}

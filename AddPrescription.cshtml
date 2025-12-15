@@ -1,0 +1,96 @@
+﻿@model PatientHospitalTracking.Models.Prescription
+@{
+    ViewData["Title"] = "Nouvelle prescription";
+    var admission = ViewBag.Admission as PatientHospitalTracking.Models.Admission;
+}
+
+<div class="container mt-4">
+    <h2>Nouvelle prescription</h2>
+
+    <div class="card">
+        <div class="card-header bg-success text-white">
+            <h5>Patient: @admission?.Patient?.NomComplet</h5>
+            <p class="mb-0">Admission: @admission?.Motif</p>
+        </div>
+        <div class="card-body">
+            <form asp-action="AddPrescription">
+                <input type="hidden" asp-for="IdAdmission" value="@admission?.IdAdmission" />
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="Medicament" class="control-label">Médicament *</label>
+                            <input asp-for="Medicament" class="form-control"
+                                   placeholder="Nom du médicament" required />
+                            <span asp-validation-for="Medicament" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="IdMedecin" class="control-label">Médecin prescripteur *</label>
+                            <select asp-for="IdMedecin" class="form-control" required>
+                                <option value="">-- Sélectionner un médecin --</option>
+                                @foreach (var item in ViewBag.Medecins as SelectList)
+                                {
+                                    <option value="@item.Value">@item.Text</option>
+                                }
+                            </select>
+                            <span asp-validation-for="IdMedecin" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label asp-for="Dosage" class="control-label">Dosage *</label>
+                            <input asp-for="Dosage" class="form-control"
+                                   placeholder="Ex: 500mg, 1 comprimé" required />
+                            <span asp-validation-for="Dosage" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label asp-for="Frequence" class="control-label">Fréquence *</label>
+                            <input asp-for="Frequence" class="form-control"
+                                   placeholder="Ex: 3 fois par jour" required />
+                            <span asp-validation-for="Frequence" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label asp-for="Duree" class="control-label">Durée *</label>
+                            <input asp-for="Duree" class="form-control"
+                                   placeholder="Ex: 7 jours" required />
+                            <span asp-validation-for="Duree" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="urgent" name="urgent">
+                        <label class="form-check-label" for="urgent">
+                            Prescription urgente
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group mt-4">
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-prescription"></i> Enregistrer la prescription
+                    </button>
+                    <a href="@Url.Action("Details", new { id = admission?.IdAdmission })" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Retour
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

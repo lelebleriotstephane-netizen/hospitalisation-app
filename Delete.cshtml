@@ -1,0 +1,53 @@
+﻿@model PatientHospitalTracking.Models.Patient
+@{
+    ViewData["Title"] = "Supprimer le patient";
+}
+
+<div class="container mt-4">
+    <h2>Supprimer le patient</h2>
+
+    <div class="alert alert-danger">
+        <h4>Êtes-vous sûr de vouloir supprimer ce patient ?</h4>
+        <p>Cette action est irréversible. Toutes les données associées à ce patient seront également supprimées.</p>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <h5>Informations du patient</h5>
+            <table class="table">
+                <tr>
+                    <th>ID:</th>
+                    <td>@Model.IdPatient</td>
+                </tr>
+                <tr>
+                    <th>Nom:</th>
+                    <td>@Model.Nom</td>
+                </tr>
+                <tr>
+                    <th>Prénom:</th>
+                    <td>@Model.Prenom</td>
+                </tr>
+                <tr>
+                    <th>Date de naissance:</th>
+                    <td>@Model.DateNaissance.ToString("dd/MM/yyyy")</td>
+                </tr>
+                <tr>
+                    <th>Téléphone:</th>
+                    <td>@Model.Telephone</td>
+                </tr>
+            </table>
+
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="IdPatient" />
+                <div class="form-group mt-4">
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fas fa-trash"></i> Confirmer la suppression
+                    </button>
+                    <a href="@Url.Action("Index")" class="btn btn-secondary">
+                        <i class="fas fa-times"></i> Annuler
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

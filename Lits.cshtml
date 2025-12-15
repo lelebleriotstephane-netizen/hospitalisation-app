@@ -1,0 +1,119 @@
+﻿@model IEnumerable<PatientHospitalTracking.Models.Lit>
+@{
+    ViewData["Title"] = "Gestion des lits";
+    var chambre = ViewBag.Chambre as PatientHospitalTracking.Models.Chambre;
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8">
+            <h2>Gestion des lits - Chambre @chambre?.Numero</h2>
+            <p class="text-muted">Service: @chambre?.Service?.Nom | Type: @chambre?.TypeChambre</p>
+        </div>
+        <div class="col-md-4 text-right">
+            <a href="@Url.Action("Index")" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Retour aux chambres
+            </a>
+        </div>
+    </div>
+
+    <div class="card mt-3">
+        <div class="card-body">
+            <div class="row">
+                @foreach (var lit in Model)
+                {
+                    <div class="col-md-3 mb-3">
+                        <div class="card h-100
+                                @(lit.EtatLit == "libre" ? "border-success" :
+                                                           lit.EtatLit == "occupe" ? "border-danger" : "border-warning")">
+                                                                                                                       <div class="card-header
+                                    @(lit.EtatLit == "libre" ? "bg-success" :
+                                                                   lit.EtatLit == "occupe" ? "bg-danger" : "bg-warning") text-white text-center">
+                            <strong>Lit @lit.CodeLit</strong>
+                        </div>
+                        <div class="card-body text-center">
+                            <h3>
+                                @if (lit.EtatLit == "libre")
+                                    {
+                                        <i class="fas fa-bed text-success"></i>
+                                    }
+                                    else if (lit.EtatLit == "occupe")
+                                    {
+                                        <i class="fas fa-procedures text-danger"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="fas fa-bed text-warning"></i>
+                                    }
+                            </h3>
+                            <p>
+                                <span class="badge
+                                        @(lit.EtatLit == "libre" ? "bg-success" :
+                                                                                lit.EtatLit == "occupe" ? "bg-danger" : "bg-warning")">
+                                    @lit.EtatLitText
+                                </span>
+                            </p>
+
+                            @if (lit.EtatLit == "occupe")
+                                {
+                                    var admission = lit.Admissions?.FirstOrDefault(a => a.EtatAdmission == "en_cours");
+                                    if (admission != null)
+                                    {
+                                        <hr />
+                                        <p class="mb-1"><small><strong>Patient:</strong></small></p>
+                                        <p class="mb-0"><small>@admission.Patient?.NomComplet</small></p>
+                                        <p class="mb-0"><small>Depuis: @admission.DateAdmission?.ToString("dd/MM")</small></p>
+                                    }
+                                }
+                            </div>
+                            <div class="card-footer text-center">
+                                <small>
+                                    @if (lit.EtatLit == "libre")
+                                    {
+                                        <span class="text-success">Disponible</span>
+                                    }
+                                    else if (lit.EtatLit == "occupe")
+                                    {
+                                        <span class="text-danger">Occupé</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-warning">Réservé</span>
+                                    }
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="card mt-3">
+        <div class="card-header">
+            <h5>Statistiques de la chambre</h5>
+        </div>
+        <div class="card-body">
+            <div class="row text-center">
+                <div class="col-md-4">
+                    <div class="p-3 border rounded">
+                        <h3 class="text-success">@Model.Count(l => l.EtatLit == "libre")</h3>
+                        <p class="mb-0">Lits libres</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 border rounded">
+                        <h3 class="text-danger">@Model.Count(l => l.EtatLit == "occupe")</h3>
+                        <p class="mb-0">Lits occupés</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 border rounded">
+                        <h3 class="text-warning">@Model.Count(l => l.EtatLit == "reserve")</h3>
+                        <p class="mb-0">Lits réservés</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

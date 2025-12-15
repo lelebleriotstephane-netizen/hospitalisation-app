@@ -1,0 +1,82 @@
+﻿@model PatientHospitalTracking.Models.Patient
+@{
+    ViewData["Title"] = "Modifier le patient";
+}
+
+<div class="container mt-4">
+    <h2>Modifier le patient</h2>
+
+    <div class="card">
+        <div class="card-body">
+            <form asp-action="Edit">
+                <input type="hidden" asp-for="IdPatient" />
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="Nom" class="control-label">Nom *</label>
+                            <input asp-for="Nom" class="form-control" required />
+                            <span asp-validation-for="Nom" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="Prenom" class="control-label">Prénom *</label>
+                            <input asp-for="Prenom" class="form-control" required />
+                            <span asp-validation-for="Prenom" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label asp-for="DateNaissance" class="control-label">Date de naissance</label>
+                            <input asp-for="DateNaissance" type="date" class="form-control" />
+                            <span asp-validation-for="DateNaissance" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label asp-for="Sexe" class="control-label">Sexe</label>
+                            <select asp-for="Sexe" class="form-control">
+                                <option value="">-- Sélectionner --</option>
+                                <option value="M">Masculin</option>
+                                <option value="F">Féminin</option>
+                            </select>
+                            <span asp-validation-for="Sexe" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label asp-for="Telephone" class="control-label">Téléphone</label>
+                            <input asp-for="Telephone" class="form-control" />
+                            <span asp-validation-for="Telephone" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Adresse" class="control-label">Adresse</label>
+                    <textarea asp-for="Adresse" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="Adresse" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mt-4">
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-save"></i> Enregistrer les modifications
+                    </button>
+                    <a href="@Url.Action("Index")" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Annuler
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
